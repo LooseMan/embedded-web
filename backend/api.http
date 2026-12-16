@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:8000/api
+@equipmentId = {{equipmentId}}
+# @equipmentId = 60d054dc-e925-4eee-8914-0290b0b0e9c2
+@jobId = {{jobId}}
+# @jobId = aae7e1da-80a1-42f2-b558-cd5d15add4a6
+
+### 装置一覧
+GET {{baseUrl}}/equipment/
+Accept: application/json
+
+### 装置詳細
+# 先に装置一覧からUUIDを取得し、equipmentIdを置き換える
+GET {{baseUrl}}/equipment/{{equipmentId}}/
+Accept: application/json
+
+### 装置登録
+POST {{baseUrl}}/equipment/
+Content-Type: application/json
+
+{
+  "name": "EX-1005",
+  "model": "EX-9000",
+  "location": "第1製造棟 / 3F",
+  "gateway": "192.168.30.10"
+}
+
+### 最新情報取得ジョブを起動
+# 同一装置でQUEUED/RUNNINGのジョブが存在する場合は既存ジョブを返す
+POST {{baseUrl}}/equipment/{{equipmentId}}/refresh/
+Accept: application/json
+
+### ジョブ状態を確認
+GET {{baseUrl}}/jobs/{{jobId}}/
+Accept: application/json
+
+### ジョブ一覧
+GET {{baseUrl}}/jobs/
+Accept: application/json
+
+### 装置削除
+DELETE {{baseUrl}}/equipment/{{equipmentId}}/

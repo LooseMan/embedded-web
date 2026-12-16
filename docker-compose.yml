@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: equiply
+      POSTGRES_USER: equiply
+      POSTGRES_PASSWORD: equiply
+    ports: ["5432:5432"]
+    volumes: ["equiply_pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equiply -d equiply"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: change-me-in-production
+      POSTGRES_DB: equiply
+      POSTGRES_USER: equiply
+      POSTGRES_PASSWORD: equiply
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      CORS_ALLOWED_ORIGINS: http://localhost:4200
+    ports: ["8000:8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports: ["4200:80"]
+    depends_on:
+      - backend
+
+volumes:
+  equiply_pgdata:

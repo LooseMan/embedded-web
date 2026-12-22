@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, delay } from 'rxjs';
+import { Observable, of, delay, tap } from 'rxjs';
 import { Equipment, JobStatus, Pc } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -20,5 +20,38 @@ export class EquipmentDataService {
   get(id: string): Observable<Equipment | undefined> { return of(this.equipment.find(e => e.id === id)); }
   pcs(id: string): Observable<Pc[]> { return of(this.pcData[id] ?? []); }
   register(input: { name: string; gateway: string; model: string; location: string }): Observable<Equipment> { const item: Equipment = { id: `eq-${String(this.equipment.length + 1).padStart(3, '0')}`, ...input, status: 'offline', pcs: 0, lastUpdated: '未取得', latestJob: 'QUEUED' }; this.equipment = [item, ...this.equipment]; return of(item).pipe(delay(300)); }
-  refresh(id: string): Observable<JobStatus> { const e = this.equipment.find(x => x.id === id); if (e) e.latestJob = 'RUNNING'; return of<JobStatus>('SUCCEEDED').pipe(delay(1500)); }
+  refresh(id: string): Observable<JobStatus> {
+    const e = this.equipment.find(x => x.id === id);
+    if (!e) return of<JobStatus>('FAILED');
+
+    e.latestJob = 'RUNNING';
+    return of<JobStatus>('SUCCEEDED').pipe(
+      delay(1500),
+      tap(status => {
+        const refreshedAt = '2026/12/23 10:00';
+        e.latestJob = status;
+        e.lastUpdated = refreshedAt;
+        e.status = 'healthy';
+
+        // 実機取得の代わりに、取得成功時の固定結果をキャッシュへ反映する。
+        const refreshedPcs = this.pcData[id] ?? this.createFixedPcs(e);
+        this.pcData[id] = refreshedPcs;
+        e.pcs = refreshedPcs.length;
+        refreshedPcs.forEach(pc => {
+          pc.status = 'online';
+          pc.lastSeen = '10:00';
+        });
+      })
+    );
+  }
+
+  private createFixedPcs(equipment: Equipment): Pc[] {
+    return [
+      { id: `${equipment.id}-a-01`, name: `${equipment.name}-MAIN`, group: 'A', ip: equipment.gateway, status: 'online', version: 'v4.8.2', expected: 'v4.8.2', lastSeen: '10:00' },
+      { id: `${equipment.id}-a-02`, name: `${equipment.name}-CTRL`, group: 'A', ip: equipment.gateway, status: 'online', version: 'v4.8.2', expected: 'v4.8.2', lastSeen: '10:00' },
+      { id: `${equipment.id}-b-01`, name: `${equipment.name}-IMG`, group: 'B', ip: equipment.gateway, status: 'online', version: 'v2.1.0', expected: 'v2.1.0', lastSeen: '10:00' },
+      { id: `${equipment.id}-c-01`, name: `${equipment.name}-DATA`, group: 'C', ip: equipment.gateway, status: 'online', version: 'v3.6.4', expected: 'v3.6.4', lastSeen: '10:00' },
+      { id: `${equipment.id}-c-02`, name: `${equipment.name}-DATA-2`, group: 'C', ip: equipment.gateway, status: 'online', version: 'v3.6.4', expected: 'v3.6.4', lastSeen: '10:00' },
+    ];
+  }
 }

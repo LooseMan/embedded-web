@@ -1,4 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, Routes } from '@angular/router';
 import { AppComponent } from './app/app.component';
 import { EquipmentListComponent } from './app/equipment-list.component';
@@ -11,4 +12,4 @@ const routes: Routes = [
   { path: 'equipment/:id', component: EquipmentDetailComponent },
   { path: '**', redirectTo: '' }
 ];
-bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] }).catch(console.error);
+bootstrapApplication(AppComponent, { providers: [provideRouter(routes), provideHttpClient()] }).catch(console.error);

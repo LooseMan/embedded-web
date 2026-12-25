@@ -16,7 +16,7 @@ backがPC情報を取得して保存し、ジョブをSUCCEEDEDにする
 frontが取得結果を受け取り、装置情報とPC一覧を再表示する
 ```
 
-このリポジトリでは、現在のfrontはAPIの代わりに `EquipmentDataService` のモックデータを使っています。そのため、今回のfront変更は「back APIとの実接続」ではなく、「backの成功結果を想定した表示更新のシミュレーション」です。実APIへ接続する場合も、データの流れと確認ポイントは同じです。
+コミット時点では、frontはAPIの代わりに `EquipmentDataService` のモックデータを使っていました。その後、`EquipmentDataService` をDjango APIへ接続し、開発サーバーとDockerのどちらからでも `/api/` を呼べるようにしています。
 
 ## 2. 最初に確認すること
 
@@ -328,11 +328,11 @@ Networkにリクエストがない場合はcomponentまたはservice、リクエ
 - [ ] `npm run build` が成功する
 - [ ] backのAPIを直接呼んでも想定したレスポンスになる
 
-## 7. 今回のコミットを実API接続へ変更するときの注意
+## 7. 実API接続で確認する注意点
 
-今回のコミットは、動作確認用の固定データを使っています。実際のback APIと接続する場合は、次の変更が必要です。
+現在のback側は、実機取得の代わりに固定PCデータを保存する実装です。実機取得へ変更する場合は、次の点を確認してください。
 
-1. `EquipmentDataService.refresh()` の固定 `of(...)` をHTTPクライアント呼び出しへ置き換える
+1. `EquipmentDataService.refresh()` から固定データ処理をなくし、HTTPクライアントでrefresh APIを呼ぶ
 2. backのレスポンスをfrontの `JobStatus` に変換する
 3. ジョブが非同期の場合は、`SUCCEEDED` または `FAILED` になるまで状態を確認する
 4. 成功後に `GET /api/equipment/{id}/` を呼び、保存済みのPCスナップショットを表示する

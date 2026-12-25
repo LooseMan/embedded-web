@@ -25,7 +25,7 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": { "builder": "@angular-devkit/build-angular:dev-server", "configurations": { "production": { "buildTarget": "equipment-console:build:production" }, "development": { "buildTarget": "equipment-console:build:development" } }, "defaultConfiguration": "development" }
+        "serve": { "builder": "@angular-devkit/build-angular:dev-server", "configurations": { "production": { "buildTarget": "equipment-console:build:production" }, "development": { "buildTarget": "equipment-console:build:development", "proxyConfig": "proxy.conf.json" } }, "defaultConfiguration": "development" }
       }
     }
   }

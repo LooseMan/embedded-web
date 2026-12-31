@@ -12,11 +12,14 @@ class EquipmentViewSet(viewsets.ModelViewSet):
     def refresh(self, request, pk=None):
         equipment = self.get_object()
         active = equipment.jobs.filter(status__in=[CollectionJob.Status.QUEUED, CollectionJob.Status.RUNNING]).first()
-        if active:
+        # このアプリでは現在、収集処理を同期実行している。
+        # RUNNINGだけは別リクエストが処理中の可能性があるため再利用する。
+        # QUEUEDのまま残ったジョブは、次のrefreshで再開して完了させる。
+        if active and active.status == CollectionJob.Status.RUNNING:
             return Response(JobSerializer(active).data, status=status.HTTP_202_ACCEPTED)
         try:
             with transaction.atomic():
-                job = CollectionJob.objects.create(equipment=equipment)
+                job = active or CollectionJob.objects.create(equipment=equipment)
                 refreshed_at = timezone.now()
 
                 # 実機接続が用意されるまでは、取得成功時の固定結果を保存する。

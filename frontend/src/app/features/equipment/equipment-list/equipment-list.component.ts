@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Equipment } from './models';
-import { EquipmentDataService } from './equipment-data.service';
+import { Equipment } from '../equipment.models';
+import { EquipmentDataService } from '../equipment-data.service';
 
 @Component({ selector: 'app-equipment-list', standalone: true, imports: [CommonModule, FormsModule, RouterLink], template: `
   <div class="page-head"><div><div class="eyebrow">OVERVIEW</div><h1>装置一覧</h1><p class="sub">登録されている装置の状態を確認できます。</p></div><a routerLink="/equipment/new" class="primary-btn">＋ 新しい装置を登録</a></div>

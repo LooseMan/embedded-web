@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EquipmentDataService } from './equipment-data.service';
-import { Equipment, Pc } from './models';
+import { EquipmentDataService } from '../equipment-data.service';
+import { Equipment, Pc } from '../equipment.models';
 
 @Component({ selector: 'app-equipment-detail', standalone: true, imports: [CommonModule, RouterLink], template: `
   <a class="back-link" routerLink="/">‹ 装置一覧に戻る</a><div class="page-head detail-head"><div><div class="eyebrow">EQUIPMENT DETAIL</div><div class="title-line"><h1>{{equipment?.name || '装置'}}</h1><i class="pill ok"><span></span>接続済み</i></div><p class="sub">{{equipment?.model}}　·　{{equipment?.location}}</p></div><div class="head-actions"><a class="secondary-btn" [routerLink]="['/equipment', equipment?.id, 'schedule']">▦　利用予定を管理</a><button class="primary-btn refresh-btn" (click)="refresh()" [disabled]="loading">↻　{{loading ? '取得中...' : '最新情報を取得'}}</button></div></div>

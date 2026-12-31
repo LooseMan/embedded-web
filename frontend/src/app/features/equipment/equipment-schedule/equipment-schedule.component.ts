@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EquipmentDataService } from './equipment-data.service';
-import { Equipment } from './models';
+import { EquipmentDataService } from '../equipment-data.service';
+import { Equipment } from '../equipment.models';
 
 interface ScheduleEvent { title: string; owner: string; start: number; end: number; day: number; tone: 'blue' | 'green' | 'orange' | 'purple'; }
 

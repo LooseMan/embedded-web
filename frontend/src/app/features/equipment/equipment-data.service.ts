@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, of, switchMap, takeWhile, timer } from 'rxjs';
-import { Equipment, JobStatus, Pc } from './models';
+import { Equipment, JobStatus, Pc } from './equipment.models';
 
 interface ApiPc { id: number; name: string; group: 'A' | 'B' | 'C'; ip: string; status: string; version: string; expected: string; last_seen: string | null; }
 interface ApiEquipment { id: string; name: string; model: string; location: string; gateway: string; last_updated: string | null; last_error: string; pcs: ApiPc[]; }

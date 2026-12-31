@@ -1,6 +1,10 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component } from "@angular/core";
+import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 
-@Component({ selector: 'app-root', standalone: true, imports: [RouterOutlet, RouterLink, RouterLinkActive], template: `
-  <div class="shell"><aside class="sidebar"><a class="brand" routerLink="/"><span class="brand-mark">E</span><span>equiply</span></a><div class="nav-label">WORKSPACE</div><a class="nav-item active" routerLink="/" routerLinkActive="selected" [routerLinkActiveOptions]="{exact:true}"><span class="icon">⌂</span> 装置一覧</a><a class="nav-item" routerLink="/equipment/new" routerLinkActive="selected"><span class="icon">＋</span> 装置を登録</a><div class="side-bottom"><div class="help-card"><span class="help-icon">?</span><div><b>困ったときは</b><small>運用ガイドを確認する</small></div><span>›</span></div><div class="profile"><span class="avatar">田</span><div><b>田中 太郎</b><small>Administrator</small></div><span class="dots">•••</span></div></div></aside><main class="main"><header class="topbar"><div class="crumb">Equiply <span>/</span> <strong>装置管理</strong></div><div class="top-actions"><span class="bell">♧</span><span class="status-dot"></span><span>システム稼働中</span></div></header><section class="content"><router-outlet /></section></main></div>` })
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: "./app.component.html",
+})
 export class AppComponent {}

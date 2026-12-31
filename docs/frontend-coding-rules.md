@@ -27,20 +27,21 @@ frontend/src/app/
 
 ## ファイル構成
 
-コンポーネントは、必要に応じて次のファイルに分ける。
+コンポーネントは、次のようにTypeScriptとHTMLを分ける。CSSはアプリ全体の統一感を保つため、原則として共通ファイルに集約する。
 
 ```text
-equipment-schedule/
+frontend/src/app/features/equipment/equipment-schedule/
 ├── equipment-schedule.component.ts
-├── equipment-schedule.component.html
-├── equipment-schedule.component.css
-└── equipment-schedule.component.spec.ts
+└── equipment-schedule.component.html
+
+frontend/src/styles.css
+└── equipment-schedule を含むアプリ全体のスタイル
 ```
 
 - 1ファイル1概念、1コンポーネント1ファイルとする。
 - 短いコンポーネント以外は `template` を `.html` へ分離する。
-- コンポーネント固有のCSSは `.css` へ分離する。
-- アプリ全体のデザイントークンや共通レイアウトだけを `src/styles.css` に置く。
+- CSSは `src/styles.css` に集約し、色・余白・タイポグラフィ・共通レイアウトの一貫性を保つ。
+- コンポーネント単位のCSSファイルは、特別なカプセル化が必要な場合だけ例外として使用する。
 - 1行に複数の文やプロパティを詰め込まない。
 
 ## TypeScript

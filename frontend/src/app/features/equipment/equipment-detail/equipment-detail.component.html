@@ -1,0 +1,86 @@
+<a class="back-link" routerLink="/">‹ 装置一覧に戻る</a>
+<div class="page-head detail-head">
+  <div>
+    <div class="eyebrow">EQUIPMENT DETAIL</div>
+    <div class="title-line">
+      <h1>{{ equipment?.name || "装置" }}</h1>
+      <i class="pill ok"><span></span>接続済み</i>
+    </div>
+    <p class="sub">{{ equipment?.model }}　·　{{ equipment?.location }}</p>
+  </div>
+  <div class="head-actions">
+    <a
+      class="secondary-btn"
+      [routerLink]="['/equipment', equipment?.id, 'schedule']"
+      >▦　利用予定を管理</a
+    ><button
+      class="primary-btn refresh-btn"
+      (click)="refresh()"
+      [disabled]="loading"
+    >
+      ↻　{{ loading ? "取得中..." : "最新情報を取得" }}
+    </button>
+  </div>
+</div>
+<div class="info-strip">
+  <div>
+    <small>ゲートウェイ</small><b class="mono">{{ equipment?.gateway }}</b>
+  </div>
+  <div>
+    <small>PC構成</small
+    ><b
+      >{{ equipment?.pcs || pcs.length }} 台
+      <span class="muted">（A / B / C）</span></b
+    >
+  </div>
+  <div>
+    <small>最終取得</small><b>{{ equipment?.lastUpdated }}</b>
+  </div>
+  <div class="strip-status">
+    <span class="status-dot"></span
+    ><span>{{ loading ? "情報取得中" : "最新の状態です" }}</span>
+  </div>
+</div>
+<p class="error-note" *ngIf="error">{{ error }}</p>
+<div class="section-title">
+  <div>
+    <h2>PC構成とソフトウェア</h2>
+    <p>グループごとのPCとソフトウェアバージョンを表示しています。</p>
+  </div>
+  <div class="legend">
+    <span class="legend-ok"></span>一致
+    <span class="legend-warn"></span>差異あり
+  </div>
+</div>
+<div class="pc-groups">
+  <div class="pc-group" *ngFor="let group of groups">
+    <div class="group-head">
+      <span class="group-label" [class]="'group-' + group">{{ group }}</span>
+      <div>
+        <b>グループ {{ group }}</b
+        ><small>{{ grouped(group).length }} 台</small>
+      </div>
+      <span class="group-state" [class.attention]="hasMismatch(group)">{{
+        hasMismatch(group) ? "差異あり" : "正常"
+      }}</span>
+    </div>
+    <div class="pc-row" *ngFor="let pc of grouped(group)">
+      <span class="pc-state" [class.warn-state]="pc.status !== 'online'"></span>
+      <div class="pc-id">
+        <b>{{ pc.name }}</b><small class="mono">{{ pc.ip }}</small>
+      </div>
+      <span class="version" [class.mismatch]="pc.version !== pc.expected">{{
+        pc.version
+      }}</span><span class="expected" *ngIf="pc.version !== pc.expected"
+        >期待値 {{ pc.expected }}</span
+      ><span class="pc-seen">{{ pc.lastSeen }} <span>›</span></span>
+    </div>
+  </div>
+</div>
+<div class="detail-note">
+  <span>✓</span>
+  <div>
+    <b>すべてのPCで情報を取得済み</b>
+    <p>取得に失敗した場合も、最後に正常取得したキャッシュは保持されます。</p>
+  </div>
+</div>

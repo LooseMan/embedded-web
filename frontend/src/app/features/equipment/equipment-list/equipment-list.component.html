@@ -1,0 +1,87 @@
+<div class="page-head">
+  <div>
+    <div class="eyebrow">OVERVIEW</div>
+    <h1>装置一覧</h1>
+    <p class="sub">登録されている装置の状態を確認できます。</p>
+  </div>
+  <a routerLink="/equipment/new" class="primary-btn">＋ 新しい装置を登録</a>
+</div>
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="summary-icon blue">▣</div>
+    <div>
+      <small>登録装置</small><strong>{{ items.length }}<em> 台</em></strong>
+    </div>
+    <span class="trend">+2.4%</span>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon green">✓</div>
+    <div>
+      <small>正常稼働</small><strong>{{ healthyCount }}<em> 台</em></strong>
+    </div>
+    <span class="trend green-text">+4.1%</span>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon amber">!</div>
+    <div>
+      <small>要確認</small><strong>{{ warningCount }}<em> 台</em></strong>
+    </div>
+    <span class="trend amber-text">要対応</span>
+  </div>
+  <div class="summary-card">
+    <div class="summary-icon purple">↻</div>
+    <div><small>最終取得</small><strong>本日</strong></div>
+    <span class="trend">09:42</span>
+  </div>
+</div>
+<div class="toolbar">
+  <div class="search">
+    <span>⌕</span
+    ><input placeholder="装置名、機種、IPアドレスで検索" [(ngModel)]="query" />
+  </div>
+  <button class="filter-btn">≡　フィルター</button
+  ><span class="result-count">{{ filtered.length }} 件</span>
+</div>
+<div class="equipment-table">
+  <div class="table-header">
+    <span>装置</span><span>機種</span><span>ロケーション</span
+    ><span>ゲートウェイ</span><span>状態</span><span>最終取得</span
+    ><span></span>
+  </div>
+  <a
+    class="table-row"
+    *ngFor="let item of filtered"
+    [routerLink]="['/equipment', item.id]"
+    ><div class="equip-name">
+      <span class="equip-avatar">⌁</span>
+      <div>
+        <b>{{ item.name }}</b><small>{{ item.id }}</small>
+      </div>
+    </div>
+    <span class="model">{{ item.model }}</span><span>{{ item.location }}</span
+    ><span class="mono">{{ item.gateway }}</span
+    ><span
+      ><i
+        class="pill"
+        [class.ok]="item.status === 'healthy'"
+        [class.warn]="item.status === 'warning'"
+        [class.offline]="item.status === 'offline'"
+        ><span></span
+        >{{
+          item.status === "healthy"
+            ? "正常"
+            : item.status === "warning"
+              ? "要確認"
+              : "オフライン"
+        }}</i
+      ></span
+    ><span class="last"
+      ><b>{{ item.lastUpdated.split(" ")[0] }}</b
+      ><small>{{ item.lastUpdated.split(" ")[1] }}</small></span
+    ><span class="arrow">›</span></a
+  >
+</div>
+<p class="list-note">
+  <span>i</span>
+  情報は各装置の起点PCから取得したキャッシュを表示しています。
+</p>

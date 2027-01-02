@@ -3,8 +3,8 @@ from django.utils import timezone
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import CollectionJob, Equipment, PcSnapshot
-from .serializers import EquipmentSerializer, JobSerializer
+from .models import CollectionJob, Equipment, PcSnapshot, Schedule
+from .serializers import EquipmentSerializer, JobSerializer, ScheduleSerializer
 class EquipmentViewSet(viewsets.ModelViewSet):
     queryset = Equipment.objects.prefetch_related('pcs').all().order_by('name')
     serializer_class = EquipmentSerializer
@@ -57,3 +57,12 @@ class EquipmentViewSet(viewsets.ModelViewSet):
 class JobViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = CollectionJob.objects.all().order_by('-created_at')
     serializer_class = JobSerializer
+class ScheduleViewSet(viewsets.ModelViewSet):
+    serializer_class = ScheduleSerializer
+
+    def get_queryset(self):
+        queryset = Schedule.objects.select_related('equipment').all()
+        equipment_id = self.request.query_params.get('equipment')
+        if equipment_id:
+            queryset = queryset.filter(equipment_id=equipment_id)
+        return queryset

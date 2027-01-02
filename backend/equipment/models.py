@@ -30,3 +30,21 @@ class CollectionJob(models.Model):
     finished_at = models.DateTimeField(null=True, blank=True)
     class Meta:
         constraints = [models.UniqueConstraint(fields=['equipment'], condition=models.Q(status__in=['QUEUED','RUNNING']), name='one_active_job_per_equipment')]
+
+class Schedule(models.Model):
+    class Tone(models.TextChoices):
+        BLUE = 'blue', 'Blue'
+        GREEN = 'green', 'Green'
+        ORANGE = 'orange', 'Orange'
+        PURPLE = 'purple', 'Purple'
+
+    equipment = models.ForeignKey(Equipment, related_name='schedules', on_delete=models.CASCADE)
+    title = models.CharField(max_length=200)
+    owner = models.CharField(max_length=120)
+    start = models.FloatField()
+    end = models.FloatField()
+    day = models.PositiveSmallIntegerField()
+    tone = models.CharField(max_length=10, choices=Tone.choices, default=Tone.BLUE)
+
+    class Meta:
+        ordering = ['day', 'start', 'id']

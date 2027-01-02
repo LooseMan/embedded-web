@@ -37,5 +37,23 @@ Accept: application/json
 GET {{baseUrl}}/jobs/
 Accept: application/json
 
+### 装置の利用予定一覧
+GET {{baseUrl}}/schedules/?equipment={{equipmentId}}
+Accept: application/json
+
+### 利用予定の登録
+POST {{baseUrl}}/schedules/
+Content-Type: application/json
+
+{
+  "equipment": "{{equipmentId}}",
+  "title": "試験運転 / Sample A",
+  "owner": "田中 太郎",
+  "start": 9,
+  "end": 11.5,
+  "day": 0,
+  "tone": "blue"
+}
+
 ### 装置削除
 DELETE {{baseUrl}}/equipment/{{equipmentId}}/

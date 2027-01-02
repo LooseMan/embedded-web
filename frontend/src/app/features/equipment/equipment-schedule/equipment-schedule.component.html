@@ -65,7 +65,7 @@
       <div class="hour-line" *ngFor="let time of times"></div>
       <div
         class="schedule-event"
-        *ngFor="let event of eventsFor(day.index)"
+        *ngFor="let event of eventsFor(day.value)"
         [class]="'event-' + event.tone"
         [style.top.%]="eventTop(event)"
         [style.height.%]="eventHeight(event)"

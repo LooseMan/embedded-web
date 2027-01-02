@@ -41,10 +41,9 @@ class Schedule(models.Model):
     equipment = models.ForeignKey(Equipment, related_name='schedules', on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
     owner = models.CharField(max_length=120)
-    start = models.FloatField()
-    end = models.FloatField()
-    day = models.PositiveSmallIntegerField()
+    start = models.DateTimeField()
+    end = models.DateTimeField()
     tone = models.CharField(max_length=10, choices=Tone.choices, default=Tone.BLUE)
 
     class Meta:
-        ordering = ['day', 'start', 'id']
+        ordering = ['start', 'id']

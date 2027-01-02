@@ -52,6 +52,7 @@ export class EquipmentScheduleComponent implements OnInit {
       return {
         index,
         date: date.getDate(),
+        value: date,
         weekday: ["月", "火", "水", "木", "金", "土", "日"][index],
         isToday:
           this.weekOffset === 0 && index === (new Date().getDay() + 6) % 7,
@@ -64,8 +65,15 @@ export class EquipmentScheduleComponent implements OnInit {
     end.setDate(end.getDate() + 6);
     return `${start.getFullYear()}年${start.getMonth() + 1}月${start.getDate()}日 – ${end.getMonth() + 1}月${end.getDate()}日`;
   }
-  eventsFor(day: number) {
-    return this.events.filter((event) => event.day === day);
+  eventsFor(day: Date) {
+    return this.events.filter((event) => {
+      const start = new Date(event.start);
+      return (
+        start.getFullYear() === day.getFullYear() &&
+        start.getMonth() === day.getMonth() &&
+        start.getDate() === day.getDate()
+      );
+    });
   }
   moveWeek(amount: number) {
     this.weekOffset += amount;
@@ -74,10 +82,14 @@ export class EquipmentScheduleComponent implements OnInit {
     this.weekOffset = 0;
   }
   eventTop(event: ScheduleEvent) {
-    return ((event.start - 8) / 12) * 100;
+    const start = new Date(event.start);
+    const hour = start.getHours() + start.getMinutes() / 60;
+    return ((hour - 8) / 12) * 100;
   }
   eventHeight(event: ScheduleEvent) {
-    return ((event.end - event.start) / 12) * 100;
+    const start = new Date(event.start);
+    const end = new Date(event.end);
+    return ((end.getTime() - start.getTime()) / (12 * 60 * 60 * 1000)) * 100;
   }
   formatHour(hour: number) {
     const h = Math.floor(hour).toString().padStart(2, "0");

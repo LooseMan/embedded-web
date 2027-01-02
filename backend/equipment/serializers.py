@@ -11,4 +11,4 @@ class JobSerializer(serializers.ModelSerializer):
 class ScheduleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Schedule
-        fields = ['id','equipment','title','owner','start','end','day','tone']
+        fields = ['id','equipment','title','owner','start','end','tone']

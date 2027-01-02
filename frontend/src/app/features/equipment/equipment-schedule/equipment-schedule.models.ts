@@ -5,8 +5,7 @@ export interface ScheduleEvent {
   equipment: string;
   title: string;
   owner: string;
-  start: number;
-  end: number;
-  day: number;
+  start: string;
+  end: string;
   tone: ScheduleEventTone;
 }

@@ -17,6 +17,9 @@ export class EquipmentScheduleComponent implements OnInit {
   events: ScheduleEvent[] = [];
   showNotice = false;
   weekOffset = 0;
+  // styles.css の .day-column / .hour-line は1行48px、合計13行(624px)。
+  // イベントの top/height はこの行数を分母にして、グリッドと同じ縮尺で計算する。
+  // ここを「表示する時間帯の区間数(12)」で割ると、イベントが実際の終了時刻より下へずれる。
   readonly times = Array.from(
     { length: 13 },
     (_, i) => `${String(i + 8).padStart(2, "0")}:00`,
@@ -84,15 +87,29 @@ export class EquipmentScheduleComponent implements OnInit {
   eventTop(event: ScheduleEvent) {
     const start = new Date(event.start);
     const hour = start.getHours() + start.getMinutes() / 60;
-    return ((hour - 8) / 12) * 100;
+    // CSSの1行=1時間を、カラム全体に対するパーセントへ変換する。
+    return ((hour - 8) / this.times.length) * 100;
   }
   eventHeight(event: ScheduleEvent) {
     const start = new Date(event.start);
     const end = new Date(event.end);
-    return ((end.getTime() - start.getTime()) / (12 * 60 * 60 * 1000)) * 100;
+    // start/endの実時間差を、CSSの1時間=48pxの縮尺に合わせる。
+    return (
+      ((end.getTime() - start.getTime()) /
+        (60 * 60 * 1000) /
+        this.times.length) *
+      100
+    );
   }
-  formatHour(hour: number) {
-    const h = Math.floor(hour).toString().padStart(2, "0");
-    return `${h}:${hour % 1 ? "30" : "00"}`;
+  formatHour(value: string | number) {
+    if (typeof value === "number") {
+      const hour = Math.floor(value).toString().padStart(2, "0");
+      return `${hour}:${value % 1 ? "30" : "00"}`;
+    }
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return `${String(date.getHours()).padStart(2, "0")}:${String(
+      date.getMinutes(),
+    ).padStart(2, "0")}`;
   }
 }

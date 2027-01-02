@@ -7,7 +7,6 @@ import { EquipmentScheduleComponent } from "./features/equipment/equipment-sched
 export const appRoutes: Routes = [
   { path: "", component: EquipmentListComponent },
   { path: "equipment/new", component: EquipmentRegisterComponent },
-  { path: "preview/schedule", component: EquipmentScheduleComponent },
   { path: "equipment/:id/schedule", component: EquipmentScheduleComponent },
   { path: "equipment/:id", component: EquipmentDetailComponent },
   { path: "**", redirectTo: "" },

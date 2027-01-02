@@ -3,15 +3,8 @@ import { CommonModule } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { EquipmentDataService } from "../equipment-data.service";
 import { Equipment } from "../equipment.models";
-
-interface ScheduleEvent {
-  title: string;
-  owner: string;
-  start: number;
-  end: number;
-  day: number;
-  tone: "blue" | "green" | "orange" | "purple";
-}
+import { EquipmentScheduleService } from "./equipment-schedule.service";
+import { ScheduleEvent } from "./equipment-schedule.models";
 
 @Component({
   selector: "app-equipment-schedule",
@@ -21,85 +14,27 @@ interface ScheduleEvent {
 })
 export class EquipmentScheduleComponent implements OnInit {
   equipment?: Equipment;
+  events: ScheduleEvent[] = [];
   showNotice = false;
   weekOffset = 0;
   readonly times = Array.from(
     { length: 13 },
     (_, i) => `${String(i + 8).padStart(2, "0")}:00`,
   );
-  readonly events: ScheduleEvent[] = [
-    {
-      title: "試験運転 / Sample A",
-      owner: "田中 太郎",
-      start: 9,
-      end: 11.5,
-      day: 0,
-      tone: "blue",
-    },
-    {
-      title: "定期メンテナンス",
-      owner: "設備チーム",
-      start: 13,
-      end: 14.5,
-      day: 1,
-      tone: "green",
-    },
-    {
-      title: "データ検証",
-      owner: "佐藤 花子",
-      start: 10,
-      end: 12,
-      day: 2,
-      tone: "orange",
-    },
-    {
-      title: "試験運転 / Sample B",
-      owner: "鈴木 一郎",
-      start: 14,
-      end: 17,
-      day: 3,
-      tone: "purple",
-    },
-    {
-      title: "結果レビュー",
-      owner: "田中 太郎",
-      start: 9,
-      end: 10.5,
-      day: 4,
-      tone: "blue",
-    },
-    {
-      title: "定期メンテナンス",
-      owner: "設備チーム",
-      start: 11,
-      end: 12.5,
-      day: 4,
-      tone: "green",
-    },
-  ];
   constructor(
     private route: ActivatedRoute,
     private data: EquipmentDataService,
+    private schedule: EquipmentScheduleService,
   ) {}
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get("id") ?? "";
-    if (
-      id === "preview" ||
-      this.route.snapshot.url.some((segment) => segment.path === "preview")
-    ) {
-      this.equipment = {
-        id: "preview",
-        name: "恒温恒湿槽 A-01",
-        model: "TH-900",
-        location: "第1実験室",
-        gateway: "192.168.30.10",
-        status: "healthy",
-        pcs: 3,
-        lastUpdated: "2026/12/31 09:42",
-      };
-      return;
-    }
     this.data.get(id).subscribe((x) => (this.equipment = x));
+    this.loadEvents(id);
+  }
+  private loadEvents(equipmentId: string) {
+    this.schedule.getEvents(equipmentId).subscribe((events) => {
+      this.events = events;
+    });
   }
   get baseDate() {
     const date = new Date();
